@@ -3,30 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simple personal website hosted with GitHub Pages.">
-  <title>Welcome</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #172033;
-      background: #f5f7fb;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; }
-    main { width: min(100%, 680px); padding: clamp(2rem, 7vw, 4rem); background: white; border: 1px solid #e4e9f2; border-radius: 1.25rem; box-shadow: 0 1rem 3rem #17203312; }
-    p { line-height: 1.7; color: #526078; }
-    h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -0.05em; }
-    a { color: #3157c8; }
-    .eyebrow { margin: 0 0 1rem; color: #3157c8; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  </style>
+  <meta name="description" content="The official site for Your Band Name: music, live shows, merch, and more.">
+  <title>Your Band Name — Official Site</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">YBN<span>®</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="shows.html">Shows</a>
+      <a href="shop.html">Shop</a>
+      <a href="horse.html">Horse</a>
+    </nav>
+    <span class="header-note">OFFICIAL SITE</span>
+  </header>
   <main>
-    <p class="eyebrow">Hello, world</p>
-    <h1>Welcome</h1>
-    <p>This is your new website. Replace this text with a little about yourself, your work, or whatever you'd like to share.</p>
-    <p><a href="https://github.com/clairecollins-ctrl">Find me on GitHub</a></p>
+    <section class="hero" aria-labelledby="band-name">
+      <img class="hero-photo" src="assets/band-placeholder.svg" alt="Illustrated placeholder for a band photo. Replace this image with your band's picture.">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Independent music · Est. 2024</p>
+        <h1 id="band-name">Your Band<br>Name</h1>
+        <a class="button button-light" href="shows.html">See us live <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-caption">A BAND. A SOUND. A LITTLE CHAOS.</p>
+      <span class="hero-index">01 / 04</span>
+    </section>
+    <section class="intro section-wrap">
+      <p class="eyebrow">Welcome to our little corner</p>
+      <h2>Turn it up.<br><span>Stay awhile.</span></h2>
+      <p class="intro-note">New music, loud nights, good company. Find the next show, grab a shirt, or see what the horse is all about.</p>
+    </section>
   </main>
+  <footer class="site-footer"><span>© 2026 YOUR BAND NAME</span><span>MADE LOUD, SHARED WITH LOVE</span></footer>
 </body>
 </html>
