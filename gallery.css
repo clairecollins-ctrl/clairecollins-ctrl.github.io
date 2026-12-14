@@ -1,14 +1,13 @@
 .site-header { min-height: 94px; padding-inline: 5vw; }
 .wordmark { display: flex; align-items: center; }
 .wordmark img { display: block; width: clamp(150px, 22vw, 260px); height: 56px; object-fit: contain; }
-.home-gallery { width: min(100% - 10vw, 1320px); margin: 2rem auto 4rem; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(2, minmax(190px, 26vw)); gap: 1rem; }
+.home-gallery { width: min(100% - 10vw, 1320px); margin: 2rem auto 4rem; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(3, minmax(190px, 23vw)); gap: 1rem; }
 .gallery-photo { display: block; width: 100%; height: 100%; object-fit: cover; background: #2c2523; border: 1px solid #2c252344; filter: saturate(.78) sepia(.12); }
 .gallery-photo-one { grid-column: span 7; grid-row: span 2; object-position: 34% center; }
 .gallery-photo-two { grid-column: span 5; object-position: 70% 40%; }
 .gallery-photo-three { grid-column: span 5; object-position: 52% 72%; }
 .gallery-photo-four { display: none; }
 @media (min-width: 900px) {
-  .home-gallery { grid-template-rows: repeat(2, minmax(220px, 23vw)); }
   .gallery-photo-four { display: block; grid-column: 3 / span 5; grid-row: 3; object-position: 82% center; }
 }
 @media (max-width: 680px) {
