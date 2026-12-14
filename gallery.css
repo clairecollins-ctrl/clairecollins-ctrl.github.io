@@ -1,21 +1,27 @@
-.site-header { min-height: 94px; padding-inline: 5vw; }
+.site-header { position: absolute; inset: 0 0 auto; min-height: 94px; padding-inline: 5vw; background: #d2d0e3e8; backdrop-filter: blur(5px); }
 .wordmark { display: flex; align-items: center; }
 .wordmark img { display: block; width: clamp(150px, 22vw, 260px); height: 56px; object-fit: contain; }
-.home-gallery { width: min(100% - 10vw, 1320px); margin: 2rem auto 4rem; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(3, minmax(190px, 23vw)); gap: 1rem; }
-.gallery-photo { display: block; width: 100%; height: 100%; object-fit: cover; background: #2c2523; border: 1px solid #2c252344; filter: saturate(.78) sepia(.12); }
-.gallery-photo-one { grid-column: span 7; grid-row: span 2; object-position: 34% center; }
-.gallery-photo-two { grid-column: span 5; object-position: 70% 40%; }
-.gallery-photo-three { grid-column: span 5; object-position: 52% 72%; }
-.gallery-photo-four { display: none; }
-@media (min-width: 900px) {
-  .gallery-photo-four { display: block; grid-column: 3 / span 5; grid-row: 3; object-position: 82% center; }
-}
+.home-gallery { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100svh; min-height: 420px; margin: 0; overflow: hidden; background: #2c2523; }
+.gallery-slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s ease; }
+.gallery-slide.is-active { opacity: 1; visibility: visible; }
+.gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78) sepia(.12); }
+.gallery-slide:nth-of-type(1) img { object-position: center; }
+.gallery-slide:nth-of-type(2) img { object-position: 25% 35%; filter: saturate(.62) sepia(.24); }
+.gallery-slide:nth-of-type(3) img { object-position: 72% 45%; filter: saturate(.9) sepia(.2); }
+.gallery-slide:nth-of-type(4) img { object-position: 50% 80%; filter: saturate(.72) sepia(.08); }
+.gallery-control { position: absolute; z-index: 2; top: 50%; display: grid; width: 54px; height: 54px; place-items: center; padding: 0; color: #d2d0e3; background: #2c2523b8; border: 1px solid #d2d0e388; border-radius: 50%; cursor: pointer; transform: translateY(-50%); transition: background .2s ease, border-color .2s ease; }
+.gallery-control:hover, .gallery-control:focus-visible { background: #ae2b17; border-color: #d2d0e3; }
+.gallery-control:focus-visible { outline: 3px solid #508ac7; outline-offset: 3px; }
+.gallery-control svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gallery-prev { left: clamp(1rem, 3vw, 3rem); }
+.gallery-next { right: clamp(1rem, 3vw, 3rem); }
+.gallery-count { position: absolute; z-index: 2; right: 50%; bottom: 1.4rem; margin: 0; padding: .5rem .85rem; color: #d2d0e3; background: #2c2523a8; font: .75rem 'DM Mono', monospace; letter-spacing: .12em; transform: translateX(50%); }
+.gallery-count span { color: #a96601; padding-inline: .35rem; }
 @media (max-width: 680px) {
-  .site-header { min-height: 72px; }
+  .site-header { min-height: 72px; padding-inline: 5vw; }
   .wordmark img { width: 145px; height: 42px; }
-  .home-gallery { width: 90%; margin-top: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 42vh 25vh 25vh; gap: .65rem; }
-  .gallery-photo-one { grid-column: 1 / -1; grid-row: 1; object-position: center; }
-  .gallery-photo-two { grid-column: 1; grid-row: 2; }
-  .gallery-photo-three { grid-column: 2; grid-row: 2; }
-  .gallery-photo-four { display: block; grid-column: 1 / -1; grid-row: 3; object-position: right center; }
+  .gallery-control { width: 46px; height: 46px; }
+  .gallery-prev { left: .8rem; }
+  .gallery-next { right: .8rem; }
 }
+@media (prefers-reduced-motion: reduce) { .gallery-slide, .gallery-control { transition: none; } }
